@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!--  KILLCUBE — ОПТИМИЗИРОВАННЫЙ САЙТ ДЛЯ MINECRAFT СЕРВЕРА -->
+    <!--  IP: mc.killcube.gameserv.top:25205                      -->
+    <!--  Донат: DonationAlerts                                   -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KillCube — Minecraft PvP сервер</title>
+    <meta name="description" content="KillCube — PvP Minecraft сервер с кейсами, донатом и топ-игроками. IP: mc.killcube.gameserv.top:25205">
+    <meta name="keywords" content="minecraft, pvp, killcube, кейсы, донат, сервер майнкрафт">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔪</text></svg>">
+
+    <!-- ═══════════ СТИЛИ (встроенные, без внешних загрузок) ═══════════ -->
+    <style>
+        /* ─── СБРОС ─── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #0d0d0d;
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        a {
+            color: #ff2200;
+            text-decoration: none;
+        }
+        a:hover {
+            color: #ff6644;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ─── ШАПКА ─── */
+        header {
+            background: linear-gradient(135deg, #1a0a0a, #2d0a0a, #4a0a0a);
+            padding: 16px 0;
+            border-bottom: 3px solid #ff2200;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(13, 0, 0, 0.92);
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ff2200;
+            text-shadow: 0 0 30px rgba(255, 34, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #fff;
+        }
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+        }
+        nav a {
+            color: #aaa;
+            font-size: 15px;
+            transition: 0.3s;
+            font-weight: 500;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+        }
+        nav a:hover {
+            color: #ff2200;
+            border-bottom-color: #ff2200;
+        }
+        .online-badge-mini {
+            background: #00ff88;
+            color: #000;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .online-badge-mini.offline {
+            background: #ff4444;
+            color: #fff;
+        }
+
+        /* ─── БАННЕР (ГЕРОЙ) ─── */
+        .hero {
+            background: linear-gradient(160deg, #0d0d0d 30%, #1a0505 70%, #2d0a0a 100%);
+            padding: 70px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid #1a0a0a;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(255, 34, 0, 0.06), transparent 60%);
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 8vw, 68px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 span {
+            color: #ff2200;
+            text-shadow: 0 0 50px rgba(255, 34, 0, 0.25);
+        }
+        .hero .sub {
+            font-size: clamp(14px, 2vw, 20px);
+            color: #ff4444;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+        .hero p {
+            font-size: clamp(15px, 1.5vw, 19px);
+            color: #aaa;
+            max-width: 620px;
+            margin: 16px auto 28px;
+            position: relative;
+            z-index: 1;
+        }
+        .ip-box {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 14px 38px;
+            border-radius: 12px;
+            border: 2px solid #ff2200;
+            font-size: clamp(18px, 2.5vw, 26px);
+            font-weight: 700;
+            color: #ff2200;
+            cursor: pointer;
+            transition: 0.25s;
+            user-select: none;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+        .ip-box:hover {
+            background: #ff2200;
+            color: #000;
+            transform: scale(1.04);
+            box-shadow: 0 0 50px rgba(255, 34, 0, 0.25);
+        }
+        .ip-box:active {
+            transform: scale(0.96);
+        }
+        .status-wrap {
+            margin-top: 22px;
+            position: relative;
+            z-index: 1;
+        }
+        .badge {
+            display: inline-block;
+            padding: 6px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        .badge.online {
+            background: #00ff88;
+            color: #000;
+        }
+        .badge.offline {
+            background: #ff4444;
+            color: #fff;
+        }
+        .badge.loading {
+            background: #555;
+            color: #ccc;
+        }
+        .badge .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 1.6s infinite;
+        }
+        .badge.online .dot {
+            background: #00cc66;
+        }
+        .badge.offline .dot {
+            background: #cc2222;
+            animation: none;
+        }
+        .badge.loading .dot {
+            background: #888;
+            animation: none;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.85);
+            }
+        }
+
+        /* ─── СЕКЦИИ ─── */
+        .section {
+            padding: 55px 0;
+        }
+        .section-dark {
+            background: #0a0000;
+        }
+        .section-title {
+            text-align: center;
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 700;
+            margin-bottom: 36px;
+        }
+        .section-title span {
+            color: #ff2200;
+        }
+
+        /* ─── КЕЙСЫ ─── */
+        .crates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 22px;
+        }
+        .crate-card {
+            background: #1a0a0a;
+            padding: 24px 18px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #2a1515;
+            transition: 0.3s;
+        }
+        .crate-card:hover {
+            transform: translateY(-6px);
+            border-color: #ff2200;
+            box-shadow: 0 10px 40px rgba(255, 34, 0, 0.08);
+        }
+        .crate-card .icon {
+            font-size: 44px;
+            margin-bottom: 10px;
+        }
+        .crate-card h3 {
+            font-size: 17px;
+            color: #ff6666;
+            margin-bottom: 6px;
+        }
+        .crate-card p {
+            color: #888;
+            font-size: 13px;
+        }
+        .crate-card .key-tag {
+            display: inline-block;
+            margin-top: 10px;
+            background: #ff2200;
+            color: #fff;
+            padding: 3px 14px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ─── РАНГИ ─── */
+        .ranks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+        }
+        .rank-card {
+            background: #1a0a0a;
+            padding: 20px 16px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #2a1515;
+            transition: 0.25s;
+        }
+        .rank-card:hover {
+            border-color: #ff2200;
+        }
+        .rank-card .price {
+            color: #ff4444;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .rank-card .name {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 8px 0 4px;
+            color: #ff8888;
+        }
+        .rank-card .desc {
+            color: #777;
+            font-size: 13px;
+        }
+        .rank-card.highlight {
+            border-color: #ff2200;
+            background: #1a0505;
+        }
+
+        /* ─── ПРАВИЛА ─── */
+        .rules-box {
+            max-width: 780px;
+            margin: 0 auto;
+            background: #1a0a0a;
+            padding: 28px 34px;
+            border-radius: 16px;
+            border: 1px solid #2a1515;
+        }
+        .rules-box ul {
+            list-style: none;
+            font-size: 15px;
+            line-height: 2.2;
+        }
+        .rules-box ul li::before {
+            content: '▸ ';
+            color: #ff2200;
+            font-weight: 700;
+        }
+
+        /* ─── ДОНАТ ─── */
+        .donate-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .donate-wrap p {
+            color: #888;
+            margin-bottom: 22px;
+            font-size: 16px;
+        }
+        .btn-donate {
+            display: inline-block;
+            background: #ff2200;
+            color: #fff;
+            padding: 16px 52px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            transition: 0.25s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(255, 34, 0, 0.15);
+        }
+        .btn-donate:hover {
+            background: #cc1a00;
+            transform: scale(1.04);
+            box-shadow: 0 0 60px rgba(255, 34, 0, 0.25);
+            color: #fff;
+        }
+        .btn-donate:active {
+            transform: scale(0.96);
+        }
+        .donate-hint {
+            color: #555;
+            font-size: 13px;
+            margin-top: 16px;
+        }
+
+        /* ─── ТОП (ПРЕВЬЮ) ─── */
+        .top-preview {
+            max-width: 740px;
+            margin: 0 auto;
+            background: #1a0a0a;
+            border-radius: 16px;
+            border: 1px solid #2a1515;
+            overflow: hidden;
+        }
+        .top-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .top-table th {
+            background: #ff2200;
+            color: #000;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .top-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #1a0a0a;
+            font-size: 14px;
+        }
+        .top-table tr:hover td {
+            background: #2a0a0a;
+        }
+        .top-table .rank-num {
+            font-weight: 700;
+            width: 40px;
+        }
+        .top-table .rank-1 {
+            color: #ffd700;
+        }
+        .top-table .rank-2 {
+            color: #c0c0c0;
+        }
+        .top-table .rank-3 {
+            color: #cd7f32;
+        }
+        .top-table .pname {
+            font-weight: 600;
+            color: #ff6666;
+        }
+        .top-table .kills {
+            color: #00ff88;
+            font-weight: 700;
+        }
+        .top-table .kd {
+            color: #ffaa00;
+            font-weight: 600;
+        }
+        .top-empty {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+        }
+        .top-more {
+            text-align: center;
+            padding: 14px;
+            background: #0d0d0d;
+            border-top: 1px solid #2a1515;
+        }
+        .top-more a {
+            color: #ff2200;
+            font-weight: 600;
+        }
+
+        /* ─── ФУТЕР ─── */
+        footer {
+            background: #0a0000;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid #1a0a0a;
+            margin-top: 10px;
+        }
+        footer .socials {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px 24px;
+            margin: 10px 0 14px;
+        }
+        footer .socials a {
+            color: #888;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        footer .socials a:hover {
+            color: #ff2200;
+        }
+        footer .copy {
+            color: #444;
+            font-size: 13px;
+        }
+        footer .copy strong {
+            color: #ff2200;
+        }
+
+        /* ─── АДАПТИВ ─── */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            nav {
+                justify-content: center;
+                gap: 6px 14px;
+            }
+            nav a {
+                font-size: 13px;
+            }
+            .logo {
+                text-align: center;
+                font-size: 22px;
+            }
+            .online-badge-mini {
+                text-align: center;
+                font-size: 12px;
+            }
+            .hero {
+                padding: 44px 0 36px;
+            }
+            .ip-box {
+                padding: 12px 24px;
+                font-size: 16px;
+            }
+            .section {
+                padding: 36px 0;
+            }
+            .rules-box {
+                padding: 18px 16px;
+            }
+            .rules-box ul {
+                font-size: 14px;
+            }
+            .btn-donate {
+                padding: 14px 32px;
+                font-size: 17px;
+            }
+            .top-table th,
+            .top-table td {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+            .crates-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 14px;
+            }
+            .ranks-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 12px;
+            }
+        }
+        @media (max-width: 400px) {
+            .crates-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .ranks-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .ip-box {
+                font-size: 14px;
+                padding: 10px 16px;
+            }
+        }
+
+        /* ─── УТИЛИТЫ ─── */
+        .text-center {
+            text-align: center;
+        }
+        .mt-12 {
+            margin-top: 12px;
+        }
+        .mt-20 {
+            margin-top: 20px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ════════════════════════════════════════ -->
+    <!--  ШАПКА                                   -->
+    <!-- ════════════════════════════════════════ -->
+    <header>
+        <div class="container">
+            <div class="logo">🔪 <span>Kill</span>Cube</div>
+            <nav>
+                <a href="#home">Главная</a>
+                <a href="#crates">Кейсы</a>
+                <a href="#ranks">Ранги</a>
+                <a href="#rules">Правила</a>
+                <a href="#donate">Донат</a>
+                <a href="#top">Топ</a>
+            </nav>
+            <div id="header-status" class="online-badge-mini loading">⏳ Загрузка...</div>
+        </div>
+    </header>
+
+    <!-- ════════════════════════════════════════ -->
+    <!--  ГЕРОЙ / БАННЕР                         -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="sub">⚔️ MINECRAFT PVP / KILL SERVER</div>
+            <h1>Добро пожаловать на <span>KillCube</span>!</h1>
+            <p>Убей, выживи, стань легендой. Кейсы, донат, топ-игроки и бесконечные PvP-сражения.</p>
+
+            <div class="ip-box" onclick="copyIP()" title="Нажмите чтобы скопировать IP">
+                📋 mc.killcube.gameserv.top:25205
+            </div>
+
+            <div class="status-wrap">
+                <div id="main-status" class="badge loading">
+                    <span class="dot"></span> Загрузка статуса...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!--  КЕЙСЫ                                  -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="section" id="crates">
+        <div class="container">
+            <h2 class="section-title">🎁 Наши <span>кейсы</span></h2>
+            <div class="crates-grid">
+                <div class="crate-card">
+                    <div class="icon">💰</div>
+                    <h3>Валютный кейс</h3>
+                    <p>Монеты от 100 до 5000</p>
+                    <span class="key-tag">money_key</span>
+                </div>
+                <div class="crate-card">
+                    <div class="icon">💎</div>
+                    <h3>Донат-кейс</h3>
+                    <p>Ранги VIP, Premium, Legend</p>
+                    <span class="key-tag">donate_key</span>
+                </div>
+                <div class="crate-card">
+                    <div class="icon">🏷️</div>
+                    <h3>Префикс-кейс</h3>
+                    <p>Уникальные префиксы в чат</p>
+                    <span class="key-tag">prefix_key</span>
+                </div>
+                <div class="crate-card">
+                    <div class="icon">⚔️</div>
+                    <h3>Киллора-кейс</h3>
+                    <p>Очки убийств и опыт</p>
+                    <span class="key-tag">killratio_key</span>
+                </div>
+                <div class="crate-card">
+                    <div class="icon">🎁</div>
+                    <h3>Донат-вещи</h3>
+                    <p>Незерит, элитра, тотемы</p>
+                    <span class="key-tag">donate_item_key</span>
+                </div>
+                <div class="crate-card">
+                    <div class="icon">👾</div>
+                    <h3>КиллКубе</h3>
+                    <p>Награды за боссов</p>
+                    <span class="key-tag">killcube_key</span>
+                </div>
+                <div class="crate-card">
+                    <div class="icon">🎒</div>
+                    <h3>Кит-кейс</h3>
+                    <p>Готовые наборы для старта</p>
+                    <span class="key-tag">kit_key</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!--  РАНГИ                                  -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="section section-dark" id="ranks">
+        <div class="container">
+            <h2 class="section-title">👑 <span>Ранги</span> сервера</h2>
+            <div class="ranks-grid">
+                <div class="rank-card">
+                    <div class="price">89 ₽</div>
+                    <div class="name">TITAN</div>
+                    <div class="desc">Начальный ранг</div>
+                </div>
+                <div class="rank-card">
+                    <div class="price">129 ₽</div>
+                    <div class="name">GUNNER</div>
+                    <div class="desc">Средний ранг</div>
+                </div>
+                <div class="rank-card">
+                    <div class="price">399 ₽</div>
+                    <div class="name">HERO</div>
+                    <div class="desc">Продвинутый</div>
+                </div>
+                <div class="rank-card">
+                    <div class="price">999 ₽</div>
+                    <div class="name">INCREDIBLES</div>
+                    <div class="desc">Элитный ранг</div>
+                </div>
+                <div class="rank-card highlight">
+                    <div class="price">7 777 ₽</div>
+                    <div class="name">⭐ ВСЁ ВКЛЮЧЕНО</div>
+                    <div class="desc">Максимальный пак</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!--  ПРАВИЛА                                -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="section" id="rules">
+        <div class="container">
+            <h2 class="section-title">📜 <span>Правила</span> сервера</h2>
+            <div class="rules-box">
+                <ul>
+                    <li><strong style="color:#ff4444;">1.</strong> Запрещены читы, x-ray, автокликеры</li>
+                    <li><strong style="color:#ff4444;">2.</strong> Уважайте других игроков — без токсичности</li>
+                    <li><strong style="color:#ff4444;">3.</strong> Не спамьте в чате и не рекламируйте</li>
+                    <li><strong style="color:#ff4444;">4.</strong> PvP разрешён везде, кроме спавна</li>
+                    <li><strong style="color:#ff4444;">5.</strong> Не используйте баги — сообщайте администрации</li>
+                    <li><strong style="color:#ff4444;">6.</strong> Нарушение = бан или мут</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!--  ДОНАТ (DonationAlerts)                 -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="section section-dark" id="donate">
+        <div class="container">
+            <h2 class="section-title">💎 <span>Донат</span> на сервер</h2>
+            <div class="donate-wrap">
+                <p>Поддержите KillCube и получите привилегии, кейсы и уникальные предметы <strong>автоматически</strong>.</p>
+                <a href="https://www.donationalerts.com/r/ваш_ник" target="_blank" rel="noopener" class="btn-donate">
+                    💰 Поддержать через DonationAlerts
+                </a>
+                <p class="donate-hint">🔒 Безопасно · Мгновенная выдача · 0% комиссии</p>
+                <p style="margin-top:18px;font-size:14px;color:#555;">
+                    После оплаты награда придёт в игру автоматически в течение 10–30 секунд
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!--  ТОП ИГРОКОВ (превью)                   -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="section" id="top">
+        <div class="container">
+            <h2 class="section-title">🏆 <span>Топ</span> игроков</h2>
+            <div id="top-container" class="top-preview">
+                <div class="top-empty">⏳ Загрузка топа...</div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="top.html" style="color:#ff2200;font-weight:600;">→ Полный топ игроков</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!--  ФУТЕР                                  -->
+    <!-- ════════════════════════════════════════ -->
+    <footer>
+        <div class="container">
+            <div style="font-size:20px;font-weight:700;color:#ff2200;">🔪 KillCube</div>
+            <p style="color:#888;margin:4px 0 8px;">
+                IP: <strong style="color:#ff2200;">mc.killcube.gameserv.top:25205</strong>
+            </p>
+            <div class="socials">
+                <a href="#" target="_blank">💬 Discord</a>
+                <a href="#" target="_blank">📱 Telegram</a>
+                <a href="#" target="_blank">🎥 YouTube</a>
+                <a href="#" target="_blank">🐦 Twitter</a>
+            </div>
+            <div class="copy">
+                © 2026 <strong>KillCube</strong> · Minecraft сервер · <a href="#home">Наверх ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ════════════════════════════════════════ -->
+    <!--  СКРИПТЫ (все в одном файле)            -->
+    <!-- ════════════════════════════════════════ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ─── КОНФИГУРАЦИЯ ───
+            const SERVER_IP = 'mc.killcube.gameserv.top';
+            const SERVER_PORT = '25205';
+            const FULL_IP = SERVER_IP + ':' + SERVER_PORT;
+            const DONATION_ALERTS_URL = 'https://www.donationalerts.com/r/ваш_ник'; // ← ЗАМЕНИТЕ НА СВОЙ
+
+            // ─── ЭЛЕМЕНТЫ ───
+            const headerStatus = document.getElementById('header-status');
+            const mainStatus = document.getElementById('main-status');
+            const topContainer = document.getElementById('top-container');
+
+            // ─── КОПИРОВАНИЕ IP ───
+            window.copyIP = function() {
+                const ip = FULL_IP;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(ip).then(() => {
+                        showToast('✅ IP скопирован: ' + ip);
+                    }).catch(() => {
+                        fallbackCopy(ip);
+                    });
+                } else {
+                    fallbackCopy(ip);
+                }
+            };
+
+            function fallbackCopy(text) {
+                const input = document.createElement('input');
+                input.value = text;
+                input.style.position = 'fixed';
+                input.style.opacity = '0';
+                document.body.appendChild(input);
+                input.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('✅ IP скопирован: ' + text);
+                } catch (_) {
+                    showToast('❌ Не удалось скопировать, скопируйте вручную: ' + text);
+                }
+                document.body.removeChild(input);
+            }
+
+            // ─── TOAST-УВЕДОМЛЕНИЕ ───
+            function showToast(msg) {
+                const old = document.querySelector('.toast-msg');
+                if (old) old.remove();
+                const el = document.createElement('div');
+                el.className = 'toast-msg';
+                el.textContent = msg;
+                Object.assign(el.style, {
+                    position: 'fixed',
+                    bottom: '30px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    background: 'rgba(0,0,0,0.9)',
+                    color: '#fff',
+                    padding: '14px 32px',
+                    borderRadius: '12px',
+                    fontSize: '16px',
+                    fontWeight: '600',
+                    zIndex: '9999',
+                    border: '1px solid #ff2200',
+                    boxShadow: '0 10px 40px rgba(0,0,0,0.7)',
+                    maxWidth: '90vw',
+                    textAlign: 'center',
+                    transition: 'opacity 0.3s',
+                    pointerEvents: 'none'
+                });
+                document.body.appendChild(el);
+                setTimeout(() => {
+                    el.style.opacity = '0';
+                    setTimeout(() => el.remove(), 400);
+                }, 3000);
+            }
+
+            // ─── СТАТУС СЕРВЕРА (через mcsrvstat.us) ───
+            async function fetchServerStatus() {
+                try {
+                    const url = 'https://api.mcsrvstat.us/2/' + SERVER_IP + ':' + SERVER_PORT;
+                    const resp = await fetch(url, { cache: 'no-cache' });
+                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                    const data = await resp.json();
+
+                    const online = data.online === true;
+                    const players = data.players || {};
+                    const onlineCount = players.online ?? 0;
+                    const maxCount = players.max ?? 0;
+
+                    const statusText = online ?
+                        '🟢 ' + onlineCount + ' / ' + maxCount + ' игроков онлайн' :
+                        '🔴 Сервер офлайн';
+
+                    const badgeClass = online ? 'online' : 'offline';
+
+                    // Шапка
+                    headerStatus.className = 'online-badge-mini ' + (online ? '' : 'offline');
+                    headerStatus.textContent = statusText;
+
+                    // Баннер
+                    mainStatus.className = 'badge ' + badgeClass;
+                    mainStatus.innerHTML = '<span class="dot"></span> ' + statusText;
+
+                } catch (_) {
+                    headerStatus.className = 'online-badge-mini offline';
+                    headerStatus.textContent = '⚠️ Ошибка статуса';
+                    mainStatus.className = 'badge offline';
+                    mainStatus.innerHTML = '<span class="dot"></span> ⚠️ Не удалось получить статус';
+                }
+            }
+
+            // ─── ТОП ИГРОКОВ (из JSON-файла или мок-данные) ───
+            async function fetchTop() {
+                // Пытаемся загрузить реальный JSON (если есть)
+                // Если нет — показываем демо-топ
+                try {
+                    const resp = await fetch('stats/top.json?t=' + Date.now(), { cache: 'no-cache' });
+                    if (resp.ok) {
+                        const data = await resp.json();
+                        if (Array.isArray(data) && data.length > 0) {
+                            renderTop(data);
+                            return;
+                        }
+                    }
+                } catch (_) { /* игнорируем */ }
+
+                // ДЕМО-ДАННЫЕ (пока реальных нет)
+                const demo = [
+                    { name: 'Player_1', kills: 1247, deaths: 342 },
+                    { name: 'Player_2', kills: 986, deaths: 401 },
+                    { name: 'Player_3', kills: 754, deaths: 289 },
+                    { name: 'Player_4', kills: 621, deaths: 510 },
+                    { name: 'Player_5', kills: 498, deaths: 367 },
+                    { name: 'Player_6', kills: 412, deaths: 298 },
+                    { name: 'Player_7', kills: 356, deaths: 412 },
+                    { name: 'Player_8', kills: 289, deaths: 223 },
+                    { name: 'Player_9', kills: 201, deaths: 178 },
+                    { name: 'Player_10', kills: 156, deaths: 134 }
+                ];
+                renderTop(demo);
+            }
+
+            function renderTop(players) {
+                const sorted = players
+                    .slice()
+                    .sort((a, b) => (b.kills || 0) - (a.kills || 0))
+                    .slice(0, 10);
+
+                if (!sorted.length) {
+                    topContainer.innerHTML = `
+                        <div class="top-empty">😐 Пока нет данных. Стань первым!</div>
+                    `;
+                    return;
+                }
+
+                let html = `
+                    <table class="top-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Игрок</th>
+                                <th style="text-align:center;">💀 Убийства</th>
+                                <th style="text-align:center;">☠️ Смерти</th>
+                                <th style="text-align:center;">📊 KD</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                sorted.forEach((p, i) => {
+                    const rank = i + 1;
+                    let rClass = '';
+                    if (rank === 1) rClass = 'rank-1';
+                    else if (rank === 2) rClass = 'rank-2';
+                    else if (rank === 3) rClass = 'rank-3';
+
+                    const kills = p.kills || 0;
+                    const deaths = p.deaths || 0;
+                    const kd = deaths > 0 ? (kills / deaths).toFixed(2) : (kills > 0 ? kills.toFixed(2) : '—');
+
+                    html += `
+                        <tr>
+                            <td class="rank-num ${rClass}">#${rank}</td>
+                            <td class="pname">${escapeHtml(p.name || 'Unknown')}</td>
+                            <td style="text-align:center;" class="kills">${formatNum(kills)}</td>
+                            <td style="text-align:center;color:#ff6666;">${formatNum(deaths)}</td>
+                            <td style="text-align:center;" class="kd">${kd}</td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                        </tbody>
+                    </table>
+                    <div class="top-more">
+                        <a href="top.html">📊 Полный топ игроков →</a>
+                    </div>
+                `;
+
+                topContainer.innerHTML = html;
+            }
+
+            function escapeHtml(str) {
+                const d = document.createElement('div');
+                d.textContent = str;
+                return d.innerHTML;
+            }
+
+            function formatNum(n) {
+                return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            }
+
+            // ─── ЗАПУСК ВСЕГО ───
+            fetchServerStatus();
+            fetchTop();
+
+            // Обновление статуса каждые 30 секунд
+            setInterval(fetchServerStatus, 30000);
+
+            // ─── ЗАМЕНА ССЫЛКИ DONATIONALERTS ───
+            // Меняем ссылку в кнопке доната на ту, что в конфиге
+            document.querySelectorAll('.btn-donate').forEach(el => {
+                if (el.href && el.href.includes('https://donationalerts.com/r/killcube')) {
+                    el.href = DONATION_ALERTS_URL;
+                }
+            });
+
+            // Также меняем ссылки в donate.html (если они есть на странице)
+            // Но у нас всё в одном файле, так что всё ок.
+
+            console.log('🔪 KillCube сайт загружен!');
+            console.log('📡 Сервер:', mc.killcube.gameserv.top:25205);
+            console.log('💎 Донат:', DONATION_ALERTS_URL);
+
+        })();
+    </script>
+
+</body>
+</html>
